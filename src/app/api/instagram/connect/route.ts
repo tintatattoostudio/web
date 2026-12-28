@@ -6,7 +6,7 @@ import { verifyState } from '@/lib/instagram/state';
 
 export const dynamic = 'force-dynamic';
 
-/** The link an artist opens: validates it, then hands over to Instagram's consent screen. */
+/** The link an artist opens: validates it, then hands over to Meta's login and consent screen. */
 export async function GET(request: Request) {
   const config = appConfig();
   const state = new URL(request.url).searchParams.get('state') ?? '';

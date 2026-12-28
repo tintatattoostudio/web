@@ -28,9 +28,10 @@ const tokenSchema = z.object({
   accessToken: z.string(),
   userId: z.string(),
   username: z.string(),
-  /** ISO timestamps. */
+  /** ISO timestamp. */
   issuedAt: z.string(),
-  expiresAt: z.string(),
+  /** ISO timestamp, or `null` for a token that does not expire. */
+  expiresAt: z.string().nullable(),
 });
 
 const tokensSchema = z.record(z.string(), tokenSchema);

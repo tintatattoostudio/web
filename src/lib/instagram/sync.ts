@@ -1,25 +1,17 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { ARTISTS } from '@/lib/artists';
-import {
-  InstagramApiError,
-  getRecentMedia,
-  refreshToken,
-  type InstagramMedia,
-} from './api';
+import { InstagramApiError, getRecentMedia, type InstagramMedia } from './api';
 import { POSTS_PER_ARTIST } from './config';
 import {
   imageDir,
   readPortfolio,
   readToken,
   writePortfolio,
-  writeToken,
   type Portfolio,
   type PortfolioPost,
-  type StoredToken,
 } from './store';
 
-const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
 
 const EXTENSIONS: Record<string, string> = {
@@ -34,25 +26,6 @@ export type SyncResult = {
   posts: number;
   error: string | null;
 };
-
-/** Instagram only refreshes tokens that are at least a day old. */
-async function refreshIfDue(
-  slug: string,
-  token: StoredToken,
-): Promise<StoredToken> {
-  if (Date.now() - new Date(token.issuedAt).getTime() < DAY_MS) return token;
-
-  const refreshed = await refreshToken(token.accessToken);
-  const now = Date.now();
-  const next: StoredToken = {
-    ...token,
-    accessToken: refreshed.accessToken,
-    issuedAt: new Date(now).toISOString(),
-    expiresAt: new Date(now + refreshed.expiresInSeconds * 1000).toISOString(),
-  };
-  await writeToken(slug, next);
-  return next;
-}
 
 /** Returns the stored file name, reusing an image that was already downloaded. */
 async function storeImage(
@@ -102,10 +75,11 @@ export async function syncArtist(slug: string): Promise<SyncResult> {
   }
 
   try {
-    const token = await refreshIfDue(slug, stored);
+    // System-user tokens do not expire, so there is nothing to refresh. If
+    // the artist removes the app, the call fails and they are asked to reconnect.
     const media = await getRecentMedia(
-      token.accessToken,
-      token.userId,
+      stored.accessToken,
+      stored.userId,
       POSTS_PER_ARTIST,
     );
 

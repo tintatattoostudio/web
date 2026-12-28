@@ -16,7 +16,7 @@ export async function GET(request: Request) {
   const config = appConfig();
   if (!config) {
     return NextResponse.json(
-      { error: 'INSTAGRAM_APP_ID and INSTAGRAM_APP_SECRET are not set' },
+      { error: 'META_APP_ID, META_APP_SECRET and META_LOGIN_CONFIG_ID are not set' },
       { status: 503 },
     );
   }

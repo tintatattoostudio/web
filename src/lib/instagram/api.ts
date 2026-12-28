@@ -1,12 +1,7 @@
 import { z } from 'zod';
-import {
-  GRAPH_VERSION,
-  INSTAGRAM_SCOPE,
-  redirectUri,
-  type InstagramAppConfig,
-} from './config';
+import { GRAPH_VERSION, redirectUri, type InstagramAppConfig } from './config';
 
-const GRAPH = 'https://graph.instagram.com';
+const GRAPH = 'https://graph.facebook.com';
 
 export class InstagramApiError extends Error {
   constructor(
@@ -34,10 +29,11 @@ async function request(url: string, init?: RequestInit): Promise<unknown> {
   if (!response.ok) {
     const parsed = errorSchema.safeParse(body);
     const error = parsed.success ? parsed.data.error : undefined;
+    // 190: token invalid, expired or revoked. 10 / 200: permission or asset
+    // access was removed. In each case the artist has to connect again.
     const authFailure =
       response.status === 401 ||
-      error?.code === 190 ||
-      error?.type === 'OAuthException';
+      (error?.code !== undefined && [190, 10, 200].includes(error.code));
     throw new InstagramApiError(
       error?.message ?? `Instagram API responded with ${response.status}`,
       authFailure,
@@ -46,85 +42,63 @@ async function request(url: string, init?: RequestInit): Promise<unknown> {
   return body;
 }
 
-/** Some endpoints wrap their payload in `{ data: [ … ] }`, some do not. */
-function unwrap(body: unknown): unknown {
-  const wrapped = z.object({ data: z.array(z.unknown()).min(1) }).safeParse(body);
-  return wrapped.success ? wrapped.data.data[0] : body;
-}
-
 export function authorizeUrl(config: InstagramAppConfig, state: string): string {
-  const url = new URL('https://www.instagram.com/oauth/authorize');
+  const url = new URL('https://www.facebook.com/dialog/oauth');
   url.searchParams.set('client_id', config.appId);
+  // Permissions and assets come from the configuration; no scope is sent.
+  url.searchParams.set('config_id', config.loginConfigId);
   url.searchParams.set('redirect_uri', redirectUri());
   url.searchParams.set('response_type', 'code');
-  url.searchParams.set('scope', INSTAGRAM_SCOPE);
+  // Required for configurations that issue system-user tokens.
+  url.searchParams.set('override_default_response_type', 'true');
   url.searchParams.set('state', state);
   return url.toString();
 }
 
-const longLivedSchema = z.object({
-  access_token: z.string(),
-  expires_in: z.number(),
-});
+export type AccessToken = {
+  accessToken: string;
+  /** `null` for system-user tokens, which do not expire by default. */
+  expiresInSeconds: number | null;
+};
 
-export type LongLivedToken = { accessToken: string; expiresInSeconds: number };
-
-function toLongLived(body: unknown): LongLivedToken {
-  const parsed = longLivedSchema.parse(body);
-  return {
-    accessToken: parsed.access_token,
-    expiresInSeconds: parsed.expires_in,
-  };
-}
-
-/** Authorisation code → short-lived token → long-lived (60 day) token. */
+/** Authorisation code → business integration system-user access token. */
 export async function exchangeCode(
   config: InstagramAppConfig,
   code: string,
-): Promise<LongLivedToken> {
-  const form = new URLSearchParams({
-    client_id: config.appId,
-    client_secret: config.appSecret,
-    grant_type: 'authorization_code',
-    redirect_uri: redirectUri(),
-    code,
-  });
-  const shortLived = z
-    .object({ access_token: z.string() })
-    .parse(
-      unwrap(
-        await request('https://api.instagram.com/oauth/access_token', {
-          method: 'POST',
-          body: form,
-        }),
-      ),
-    );
-
-  const url = new URL(`${GRAPH}/access_token`);
-  url.searchParams.set('grant_type', 'ig_exchange_token');
+): Promise<AccessToken> {
+  const url = new URL(`${GRAPH}/${GRAPH_VERSION}/oauth/access_token`);
+  url.searchParams.set('client_id', config.appId);
   url.searchParams.set('client_secret', config.appSecret);
-  url.searchParams.set('access_token', shortLived.access_token);
-  return toLongLived(await request(url.toString()));
+  url.searchParams.set('redirect_uri', redirectUri());
+  url.searchParams.set('code', code);
+
+  const token = z
+    .object({ access_token: z.string(), expires_in: z.number().optional() })
+    .parse(await request(url.toString()));
+  return {
+    accessToken: token.access_token,
+    expiresInSeconds: token.expires_in ?? null,
+  };
 }
 
-/** Only valid for tokens that are at least 24 hours old and not yet expired. */
-export async function refreshToken(accessToken: string): Promise<LongLivedToken> {
-  const url = new URL(`${GRAPH}/refresh_access_token`);
-  url.searchParams.set('grant_type', 'ig_refresh_token');
-  url.searchParams.set('access_token', accessToken);
-  return toLongLived(await request(url.toString()));
-}
+export type InstagramAccount = { id: string; username: string };
 
-export async function getProfile(
+/**
+ * The Instagram accounts the person shared with the app during login. `/me`
+ * is the system user for these tokens, so this is how the account id is found.
+ */
+export async function getAssignedAccounts(
   accessToken: string,
-): Promise<{ userId: string; username: string }> {
-  const url = new URL(`${GRAPH}/${GRAPH_VERSION}/me`);
-  url.searchParams.set('fields', 'user_id,username');
+): Promise<Array<InstagramAccount>> {
+  const url = new URL(`${GRAPH}/${GRAPH_VERSION}/me/assigned_instagram_accounts`);
+  url.searchParams.set('fields', 'id,username');
   url.searchParams.set('access_token', accessToken);
-  const profile = z
-    .object({ user_id: z.coerce.string(), username: z.string() })
-    .parse(unwrap(await request(url.toString())));
-  return { userId: profile.user_id, username: profile.username };
+  const body = z
+    .object({
+      data: z.array(z.object({ id: z.string(), username: z.string() })),
+    })
+    .parse(await request(url.toString()));
+  return body.data;
 }
 
 const mediaSchema = z.object({

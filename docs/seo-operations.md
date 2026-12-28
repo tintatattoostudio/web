@@ -7,8 +7,9 @@ structured data and the sitemap need no upkeep: they are generated from
 ## Instagram portfolio sync
 
 Artist profile pages show each artist's latest Instagram posts. The sync uses
-the official Instagram API with a single read-only permission
-(`instagram_business_basic`). An artist who has not connected simply shows
+Meta's **Unified login** (Facebook Login for Business) with a custom login
+configuration that grants one read-only permission, `instagram_basic`, on
+Instagram accounts only. An artist who has not connected simply shows
 "Portfolio coming soon"; nothing errors.
 
 It needs a host with a persistent disk (not Netlify). Until then every profile
@@ -16,24 +17,34 @@ shows the empty state.
 
 ### 1. Meta developer app (once)
 
-1. developers.facebook.com → My Apps → Create app (type Business), add the Instagram product.
-2. Instagram → API setup with Instagram login. Copy the **Instagram app ID** and **Instagram app secret**.
-3. Add the OAuth redirect URI exactly: `https://tinta.tattoo/api/instagram/callback`.
-4. App roles → Roles → add each artist as an **Instagram Tester**.
-5. Keep the app in Development mode. Do not request any other permission.
+1. developers.facebook.com → My Apps → Create app, use case **Manage messaging & content on Instagram**. The app must be owned by a business portfolio.
+2. Use cases → Customize → Permissions and features: add `instagram_basic`.
+3. Facebook Login for Business → Configurations → create a configuration. Do **not** use the default template (it asks for ads, messaging, comments and publishing).
+   - Login variation: General
+   - Access token: System-user access token
+   - Assets: Instagram accounts only
+   - Permissions: `instagram_basic` only
+4. In the configuration, save the redirect URL exactly: `https://tinta.tattoo/api/instagram/callback`.
+5. Use cases → Customize → **API setup with Unified login**: check the configuration is listed as compatible (it needs the "Instagram Login Compatible" label for artists to be offered the Instagram login).
+6. App roles → Roles → add each artist as an **Instagram Tester**.
+7. Keep the app unpublished (development mode).
 
 ### 2. Server environment
 
-| Variable | Purpose |
-|----------|---------|
-| `INSTAGRAM_APP_ID`, `INSTAGRAM_APP_SECRET` | From step 2 above |
+| Variable | Where to find it |
+|----------|------------------|
+| `META_APP_ID`, `META_APP_SECRET` | App settings → Basic (the Meta app's own ID and secret) |
+| `META_LOGIN_CONFIG_ID` | Facebook Login for Business → Configurations → the configuration's ID |
 | `INSTAGRAM_DATA_DIR` | Persistent directory for tokens and images (`/data/instagram` in the Docker image) |
-| `CRON_SECRET` | Long random string; protects the sync and link endpoints |
+| `CRON_SECRET` | Long random string you generate; protects the sync and link endpoints |
 
 ### 3. Connect an artist
 
-Each artist first switches to a free Professional (Creator) account and accepts
-the tester invite (Instagram → Settings → Apps and websites → Tester invites).
+Each artist needs:
+
+- a Professional (Creator or Business) Instagram account, which is free;
+- the tester invite accepted (instagram.com → Settings → Website permissions → Apps and websites → Tester invites);
+- **a Meta business portfolio that owns their Instagram account, with full control of it.** System-user tokens are issued to a business portfolio, so Meta asks the artist to pick one during login. A portfolio is free (business.facebook.com) and no Facebook Page is needed.
 
 Get the connect links (valid 7 days):
 
@@ -41,8 +52,10 @@ Get the connect links (valid 7 days):
 curl -H "Authorization: Bearer $CRON_SECRET" https://tinta.tattoo/api/instagram/links
 ```
 
-Send each artist their link. They log in on Instagram, tap Allow, and land on
-their profile page. The link only works for the account it was issued for.
+Send each artist their link. They log in, choose their portfolio and their
+Instagram account, and land on their profile page. If they share a different
+account than the one the link is for, nothing is stored and they are told
+which account to pick.
 
 ### 4. Schedule the sync
 
@@ -56,9 +69,9 @@ The response lists every artist with a status:
 
 - `not_connected` – has not authorised yet (normal)
 - `ok` – synced
-- `needs_reconnect` – access was revoked or expired; old posts stay up, send a new link
+- `needs_reconnect` – access was removed; old posts stay up, send a new link
 
-Tokens last 60 days and are refreshed on every run.
+System-user tokens do not expire. Access ends only if the artist removes the app or moves the account to another portfolio; they then show as `needs_reconnect`.
 
 ## Self-hosting
 
