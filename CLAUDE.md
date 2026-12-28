@@ -55,6 +55,9 @@ The app uses Next.js App Router with locale-based dynamic routing:
 - `src/app/[locale]/instructions/page.tsx` - Tattoo instructions page
 - `src/app/[locale]/care/page.tsx` - Tattoo care information page
 - `src/app/[locale]/faq/page.tsx` - FAQ page
+- `src/app/[locale]/pricing/page.tsx` - Pricing and booking page
+- `src/app/[locale]/artists/[slug]/page.tsx` - Artist profile pages (data in `src/lib/artists.ts`)
+- `src/app/api/instagram/*`, `src/app/api/cron/instagram-sync` - Instagram portfolio sync (see `docs/seo-operations.md`)
 
 ### Component Organization
 
