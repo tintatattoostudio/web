@@ -1,29 +1,41 @@
 import { ContentSegment } from '@/components/sections/content-segment';
 import { AnimatedSection } from '@/components/sections/animated-section';
 import { PageLayout } from '@/components/layout/page-layout';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { hasLocale } from 'next-intl';
+import { notFound } from 'next/navigation';
+import { routing } from '@/i18n/routing';
+import { buildMetadata } from '@/lib/seo';
+import { buildPageGraph } from '@/lib/structured-data';
+import { JsonLd } from '@/components/seo/json-ld';
 import { InstructionsSection } from '@/lib/types';
 import { Metadata } from 'next';
 
-export async function generateMetadata({
-  params
-}: {
+type PageProps = {
   params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'instructions' });
+};
 
-  return {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: 'seo.instructions' });
+
+  return buildMetadata({
+    locale,
+    path: '/instructions',
     title: t('title'),
     description: t('description'),
-    openGraph: {
-      title: t('title'),
-      description: t('description')
-    }
-  };
+  });
 }
 
-export default async function InstructionsPage() {
+export default async function InstructionsPage({ params }: PageProps) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+  const tSeo = await getTranslations('seo.instructions');
+
   const t = await getTranslations("instructions");
 
   const sections: Array<InstructionsSection> = [
@@ -48,6 +60,14 @@ export default async function InstructionsPage() {
 
   return (
     <PageLayout>
+      <JsonLd
+        data={buildPageGraph({
+          locale,
+          path: '/instructions',
+          title: tSeo('title'),
+          description: tSeo('description'),
+        })}
+      />
       <main className="container mx-auto px-4 py-24 md:py-32 min-h-screen">
         <AnimatedSection>
           <div className="max-w-4xl mx-auto">

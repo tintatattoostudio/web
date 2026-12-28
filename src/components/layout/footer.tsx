@@ -25,8 +25,15 @@ export function Footer() {
               {STUDIO_INFO.country}
             </p>
 
+            <p className="text-sm text-muted-foreground pt-4">
+              <span className="font-medium text-foreground">{t('hours')}</span>
+              <br />
+              {t('hoursValue')}
+              <br />
+              {t('hoursNote')}
+            </p>
             <br />
-            <a className="text-sm hover:underline transition-all" href="mailto:tattoostudio.tinta@gmail.com">tattoostudio.tinta@gmail.com</a>
+            <a className="text-sm hover:underline transition-all" href={`mailto:${STUDIO_INFO.email}`}>{STUDIO_INFO.email}</a>
             <br />
             <br />
 

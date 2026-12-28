@@ -32,8 +32,9 @@ pnpm lint
 The app uses `next-intl` for internationalization with locale-based routing:
 
 - **Supported locales**: English (`en`) and Slovenian (`sl`)
-- **Default locale**: English (`en`)
+- **Default locale**: Slovenian (`sl`), served without a prefix; English lives under `/en`
 - **Locale prefix strategy**: `as-needed` (default locale has no prefix)
+- **SEO**: page metadata (canonical, hreflang, Open Graph) comes from `buildMetadata` in `src/lib/seo.ts`; never hardcode which locale is unprefixed
 - **Configuration files**:
   - `src/i18n/routing.ts` - routing configuration and navigation helpers
   - `src/i18n/request.ts` - request configuration for locale detection
@@ -54,6 +55,9 @@ The app uses Next.js App Router with locale-based dynamic routing:
 - `src/app/[locale]/instructions/page.tsx` - Tattoo instructions page
 - `src/app/[locale]/care/page.tsx` - Tattoo care information page
 - `src/app/[locale]/faq/page.tsx` - FAQ page
+- `src/app/[locale]/pricing/page.tsx` - Pricing and booking page
+- `src/app/[locale]/artists/[slug]/page.tsx` - Artist profile pages (data in `src/lib/artists.ts`)
+- `src/app/api/instagram/*`, `src/app/api/cron/instagram-sync` - Instagram portfolio sync (see `docs/seo-operations.md`)
 
 ### Component Organization
 

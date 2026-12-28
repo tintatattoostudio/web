@@ -7,5 +7,6 @@ export default createMiddleware({
 });
 
 export const config = {
-  matcher: ['/', '/(en|sl)/:path*', '/((?!_next|_vercel|.*\\..*).*)'],
+  // API and media routes are not localised and must not be rewritten.
+  matcher: ['/', '/(en|sl)/:path*', '/((?!api|media|_next|_vercel|.*\\..*).*)'],
 };

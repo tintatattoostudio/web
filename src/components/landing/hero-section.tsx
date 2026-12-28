@@ -32,6 +32,9 @@ export function HeroSection() {
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight">
             {STUDIO_INFO.name}
           </h1>
+          <p className="text-xl md:text-3xl text-muted-foreground font-light">
+            {t('subtitle')}
+          </p>
         </div>
       </div>
     );

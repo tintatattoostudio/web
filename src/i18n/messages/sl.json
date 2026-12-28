@@ -3,12 +3,13 @@
     "home": "Domov",
     "instructions": "Navodila",
     "care": "Nega",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "pricing": "Cenik"
   },
   "landing": {
     "hero": {
       "title": "Tinta Tattoo Studio",
-      "subtitle": "Ljubljana, Slovenija"
+      "subtitle": "Tattoo studio · Ljubljana"
     },
     "about": {
       "title": "O nas",
@@ -57,7 +58,8 @@
       },
       "since": "Tetoviram od {year}",
       "specialty": "Specialnost:",
-      "booking": "Naročanje:"
+      "booking": "Naročanje:",
+      "viewProfile": "Poglej profil"
     }
   },
   "instructions": {
@@ -152,7 +154,7 @@
         "qa": {
           "1": {
             "question": "Lokacija, cenik, delavnik",
-            "answer": "Lokacija: <br/> Trubarjeva cesta 28, 1000, Ljubljana.<br/> Cenik: cena po dogovoru.<br/> Delavnik: Po dogovoru."
+            "answer": "Lokacija: <br/> Trubarjeva cesta 28, 1000, Ljubljana.<br/> Cenik: cena po dogovoru.<br/> Delavnik: od ponedeljka do petka, 10:00–18:00. Zgodnejši ali poznejši termini po dogovoru."
           },
           "2": {
             "question": "Kontakt",
@@ -254,11 +256,101 @@
     "location": "Lokacija",
     "google": "Google",
     "apple": "Apple",
-    "allRightsReserved": "Vse pravice pridržane"
+    "allRightsReserved": "Vse pravice pridržane",
+    "hours": "Delovni čas",
+    "hoursValue": "Pon–pet 10:00–18:00",
+    "hoursNote": "Zgodnejši ali poznejši termini po dogovoru"
   },
   "common": {
     "toggleTheme": "Preklopi temo",
     "switchLanguage": "Preklopi jezik"
   },
-  "artists": []
+  "artists": [],
+  "seo": {
+    "home": {
+      "title": "Tinta Tattoo Studio Ljubljana | Tetoviranje v centru mesta",
+      "description": "Tattoo studio na Trubarjevi cesti v centru Ljubljane. Štirje tetoverji: fineline, black & grey realizem, anime, traditional, japonski slog, ornamentika in tribal. Brezplačen posvet."
+    },
+    "instructions": {
+      "title": "Pred tetoviranjem: kako se pripraviti",
+      "description": "Kako se pripraviti na tetoviranje v Tinta Tattoo Studiu v Ljubljani: kaj storiti mesec, teden in dan pred terminom ter kaj pričakovati na dan tetoviranja."
+    },
+    "care": {
+      "title": "Nega tetovaže: kako skrbeti za svežo tetovažo",
+      "description": "Navodila za nego sveže tetovaže iz Tinta Tattoo Studia: odstranjevanje folije, umivanje in mazanje, sonce, šport in kopanje med celjenjem."
+    },
+    "faq": {
+      "title": "Pogosta vprašanja o tetoviranju: cene, naročanje, starost, tveganja",
+      "description": "Odgovori Tinta Tattoo Studia v Ljubljani: kako se določi cena tetovaže, kako se naročiti, posvet, starostna omejitev in soglasje staršev, bolečina, tveganja in popravki."
+    },
+    "pricing": {
+      "title": "Cene tetovaž in naročanje v Ljubljani",
+      "description": "Kako se določi cena tetovaže v Tinta Tattoo Studiu v Ljubljani, brezplačen 30-minutni posvet, naročanje, avans, prestavitev termina in brezplačno popravilo."
+    }
+  },
+  "artistPage": {
+    "metaTitle": "{name} ({alias}) – tetoviranje v Ljubljani",
+    "metaDescription": "{name}: {styles}. Tinta Tattoo Studio, Trubarjeva cesta 28, Ljubljana. Tetovira od leta {year}. Portfolio in naročanje.",
+    "role": "Tattoo artist",
+    "intro": "{name} ({alias}) tetovira v Tinta Tattoo Studiu v Ljubljani od leta {year}. Specialnosti: {styles}.",
+    "stylesTitle": "Slogi",
+    "bookingTitle": "Naročanje",
+    "bookingText": "Za termin pišite na Instagram @{handle}. Opišite idejo, velikost in mesto na telesu ter priložite referenčne fotografije. Vsak naš tetover nudi brezplačen 30-minutni posvet, prek spleta ali v studiu.",
+    "bookingCta": "Piši na Instagram",
+    "pricingLink": "Cene in naročanje",
+    "faqLink": "Pogosta vprašanja",
+    "allArtists": "Vsi umetniki",
+    "portfolioTitle": "Portfolio",
+    "fromInstagram": "Z Instagrama",
+    "openInInstagram": "Odpri v Instagramu",
+    "portfolioAlt": "Tetovaža – {name}, Tinta Tattoo Studio Ljubljana",
+    "portfolioEmptyTitle": "Portfolio kmalu",
+    "portfolioEmptyText": "Do takrat si najnovejša dela ({name}) lahko ogledate na Instagramu."
+  },
+  "pricing": {
+    "title": "Cene in naročanje",
+    "intro": "Tinta Tattoo Studio nima fiksnega cenika. Ceno vsake tetovaže določi tetover posebej, glede na velikost, kompleksnost, čas in material. Okvirno ceno izveste na brezplačnem 30-minutnem posvetu, še preden se za karkoli odločite.",
+    "sections": {
+      "price": {
+        "title": "Kako se določi cena tetovaže",
+        "content": "Cena tetovaže je odvisna od štirih stvari: velikosti, kompleksnosti motiva, časa izdelave in porabljenega materiala. Okvirno ceno vam tetover pove na posvetu."
+      },
+      "consultation": {
+        "title": "Brezplačen posvet",
+        "content": "Vsak naš tetover nudi brezplačen 30-minutni posvet, prek spleta ali v studiu. Pogovorite se o ideji, mestu na telesu in velikosti, izveste okvirno ceno, tetover pa pojasni tveganja in morebitne zaplete pri tetoviranju."
+      },
+      "booking": {
+        "title": "Kako se naročiti",
+        "listDescription": "Termin se dogovorite neposredno s tetoverjem:",
+        "list": {
+          "1": "Izberite tetoverja, katerega slog ustreza vaši ideji.",
+          "2": "Pišite mu na Instagram.",
+          "3": "Opišite, kaj želite, velikost in mesto na telesu ter priložite referenčne fotografije.",
+          "4": "Termin potrdite s plačilom avansa."
+        },
+        "artistsTitle": "Naši umetniki"
+      },
+      "deposit": {
+        "title": "Avans in prestavitev termina",
+        "content": "Za potrditev termina je potrebno plačilo avansa. Avans se ne vrača, se pa prenese na nov termin, če termin prestavite vsaj 7 dni pred tetoviranjem, na primer zaradi bolezni, nesreče ali nosečnosti.",
+        "note": "Na dan tetoviranja imejte s seboj osebni dokument. Brez njega ne boste tetovirani in lahko izgubite avans."
+      },
+      "waiting": {
+        "title": "Čakalna doba",
+        "content": "Čakalna doba je odvisna od vsakega tetoverja posebej, zato zanjo vprašajte svojega tetoverja, ko mu pišete."
+      },
+      "touchup": {
+        "title": "Brezplačno popravilo",
+        "content": "Če ste sledili navodilom za nego, imate prvih 6 mesecev po tetoviranju eno popravilo brezplačno."
+      },
+      "age": {
+        "title": "Starostna omejitev",
+        "content": "Tetoviranje je dovoljeno od 18. leta. Od 16. leta je mogoče s pisnim soglasjem staršev, ki ga starš podpiše v studiu, kamor pride skupaj z mladoletno osebo."
+      },
+      "visit": {
+        "title": "Delovni čas in lokacija",
+        "content": "Tinta Tattoo Studio je na Trubarjevi cesti 28, 1000 Ljubljana. Studio je odprt od ponedeljka do petka, 10:00–18:00; zgodnejši ali poznejši termini so mogoči po dogovoru. Za splošna vprašanja pišite na tattoostudio.tinta@gmail.com."
+      }
+    }
+  }
 }

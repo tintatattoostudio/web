@@ -87,7 +87,7 @@
       "common": {
         "qa": {
           "1": {
-            "answer": "Location: <br/> Trubarjeva cesta 28, 1000, Ljubljana.<br/> Price list: price by agreement.<br/> Working hours: By agreement.",
+            "answer": "Location: <br/> Trubarjeva cesta 28, 1000, Ljubljana.<br/> Price list: price by agreement.<br/> Working hours: Monday to Friday, 10:00–18:00. Earlier or later appointments by agreement.",
             "question": "Location, price list, working hours"
           },
           "2": {
@@ -150,7 +150,10 @@
     "allRightsReserved": "All rights reserved",
     "apple": "Apple",
     "google": "Google",
-    "location": "Location"
+    "location": "Location",
+    "hours": "Opening hours",
+    "hoursValue": "Mon–Fri 10:00–18:00",
+    "hoursNote": "Earlier or later by agreement"
   },
   "instructions": {
     "description": "To make your new tattoo as beautiful as possible and to ensure that the tattooing process goes smoothly, we advise you to follow the recommendations below on how to care for your skin before the tattooing process itself.",
@@ -247,10 +250,11 @@
       "title": "Our artists",
       "since": "Tattooing since {year}",
       "specialty": "Specialty:",
-      "booking": "Booking:"
+      "booking": "Booking:",
+      "viewProfile": "View profile"
     },
     "hero": {
-      "subtitle": "Ljubljana, Slovenia",
+      "subtitle": "Tattoo studio · Ljubljana, Slovenia",
       "title": "Tinta Tattoo Studio"
     }
   },
@@ -258,6 +262,94 @@
     "care": "Care",
     "faq": "FAQ",
     "home": "Home",
-    "instructions": "Instructions"
+    "instructions": "Instructions",
+    "pricing": "Pricing"
+  },
+  "seo": {
+    "home": {
+      "title": "Tinta Tattoo Studio | Tattoo Artists in Ljubljana, Slovenia",
+      "description": "Tattoo studio on Trubarjeva cesta in the centre of Ljubljana. Four artists covering fineline, black & grey realism, anime, traditional, Japanese, ornamental and tribal tattoos. Free consultation."
+    },
+    "instructions": {
+      "title": "Before your tattoo: how to prepare",
+      "description": "How to prepare for a tattoo appointment at Tinta Tattoo Studio in Ljubljana: what to do a month, a week and a day before, and what to expect on the day."
+    },
+    "care": {
+      "title": "Tattoo aftercare: how to care for a new tattoo",
+      "description": "Aftercare instructions from Tinta Tattoo Studio: removing the foil, washing and moisturising, sun, sport and swimming while your new tattoo heals."
+    },
+    "faq": {
+      "title": "Tattoo FAQ: prices, booking, age limits and risks",
+      "description": "Answers from Tinta Tattoo Studio in Ljubljana: how tattoo prices are set, how to book, consultations, minimum age and parental consent, pain, risks and touch-ups."
+    },
+    "pricing": {
+      "title": "Tattoo prices and booking in Ljubljana",
+      "description": "How tattoo prices are set at Tinta Tattoo Studio in Ljubljana, the free 30-minute consultation, how to book, the advance payment, rescheduling and the free touch-up."
+    }
+  },
+  "artistPage": {
+    "metaTitle": "{name} ({alias}) – tattoo artist in Ljubljana",
+    "metaDescription": "{name} tattoos {styles} at Tinta Tattoo Studio, Trubarjeva cesta 28, Ljubljana. Tattooing since {year}. Portfolio and booking.",
+    "role": "Tattoo artist",
+    "intro": "{name} ({alias}) is a tattoo artist at Tinta Tattoo Studio in Ljubljana and has been tattooing since {year}. Specialties: {styles}.",
+    "stylesTitle": "Styles",
+    "bookingTitle": "Booking",
+    "bookingText": "To book an appointment, message {name} on Instagram at @{handle}. Describe your idea, the size and the placement, and attach reference photos. Every artist offers a free 30-minute consultation, online or in the studio.",
+    "bookingCta": "Message on Instagram",
+    "pricingLink": "Prices and booking",
+    "faqLink": "Frequently asked questions",
+    "allArtists": "All artists",
+    "portfolioTitle": "Portfolio",
+    "fromInstagram": "From Instagram",
+    "openInInstagram": "Open in Instagram",
+    "portfolioAlt": "Tattoo by {name}, Tinta Tattoo Studio Ljubljana",
+    "portfolioEmptyTitle": "Portfolio coming soon",
+    "portfolioEmptyText": "Until then, you can see the latest work by {name} on Instagram."
+  },
+  "pricing": {
+    "title": "Prices and booking",
+    "intro": "Tinta Tattoo Studio does not have a fixed price list. Each tattoo is priced individually by the artist, based on its size, complexity, time and materials. You get an approximate price at a free 30-minute consultation, before you commit to anything.",
+    "sections": {
+      "price": {
+        "title": "How a tattoo is priced",
+        "content": "The price of a tattoo depends on four things: its size, the complexity of the design, the time it takes and the materials used. Your artist gives you an approximate price at the consultation."
+      },
+      "consultation": {
+        "title": "Free consultation",
+        "content": "Each of our tattoo artists offers a free 30-minute consultation, online or in the studio. You discuss your idea, the placement and the size, get an approximate price, and the artist explains the risks and possible complications of tattooing."
+      },
+      "booking": {
+        "title": "How to book",
+        "listDescription": "Appointments are booked directly with the artist:",
+        "list": {
+          "1": "Choose the tattoo artist whose style fits your idea.",
+          "2": "Message them on Instagram.",
+          "3": "Describe what you want, the size and the placement on your body, and attach reference photos.",
+          "4": "Confirm the appointment with an advance payment."
+        },
+        "artistsTitle": "Our artists"
+      },
+      "deposit": {
+        "title": "Advance payment and rescheduling",
+        "content": "An advance payment is required to confirm an appointment. It is non-refundable, but it carries over to a new date if you reschedule at least 7 days before the appointment, for example because of illness, an accident or pregnancy.",
+        "note": "Bring a personal ID on the day of your tattoo. Without it you cannot be tattooed and may lose the advance payment."
+      },
+      "waiting": {
+        "title": "Waiting time",
+        "content": "The waiting time depends on each tattoo artist, so ask your artist when you get in touch."
+      },
+      "touchup": {
+        "title": "Free touch-up",
+        "content": "If you followed the aftercare instructions, you are entitled to one free touch-up within the first 6 months after getting the tattoo."
+      },
+      "age": {
+        "title": "Minimum age",
+        "content": "Tattooing is permitted from the age of 18. From the age of 16 it is possible with written parental consent, signed in the studio by a parent who comes together with the minor."
+      },
+      "visit": {
+        "title": "Opening hours and location",
+        "content": "Tinta Tattoo Studio is at Trubarjeva cesta 28, 1000 Ljubljana. The studio is open Monday to Friday, 10:00–18:00; earlier or later appointments are possible by agreement. For general questions write to tattoostudio.tinta@gmail.com."
+      }
+    }
   }
 }
