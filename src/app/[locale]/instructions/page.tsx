@@ -6,6 +6,8 @@ import { hasLocale } from 'next-intl';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { buildMetadata } from '@/lib/seo';
+import { buildPageGraph } from '@/lib/structured-data';
+import { JsonLd } from '@/components/seo/json-ld';
 import { InstructionsSection } from '@/lib/types';
 import { Metadata } from 'next';
 
@@ -32,6 +34,7 @@ export default async function InstructionsPage({ params }: PageProps) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const tSeo = await getTranslations('seo.instructions');
 
   const t = await getTranslations("instructions");
 
@@ -57,6 +60,14 @@ export default async function InstructionsPage({ params }: PageProps) {
 
   return (
     <PageLayout>
+      <JsonLd
+        data={buildPageGraph({
+          locale,
+          path: '/instructions',
+          title: tSeo('title'),
+          description: tSeo('description'),
+        })}
+      />
       <main className="container mx-auto px-4 py-24 md:py-32 min-h-screen">
         <AnimatedSection>
           <div className="max-w-4xl mx-auto">

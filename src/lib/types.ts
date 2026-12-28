@@ -26,6 +26,7 @@ export type CareSection = {
 }
 
 export type Artist = {
+  slug: string;
   name: string;
   alias: string;
   since: number;

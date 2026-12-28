@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { routing } from '@/i18n/routing';
+import { ARTISTS, artistPath } from './artists';
 import { STUDIO_INFO } from './constants';
 
 export const SITE_URL = 'https://tinta.tattoo';
@@ -7,7 +8,14 @@ export const SITE_URL = 'https://tinta.tattoo';
 export type Locale = (typeof routing.locales)[number];
 
 /** Indexable pages, as locale-independent paths. Shared by metadata and the sitemap. */
-export const SITE_PATHS = ['/', '/instructions', '/care', '/faq'] as const;
+export const SITE_PATHS: ReadonlyArray<string> = [
+  '/',
+  '/instructions',
+  '/care',
+  '/pricing',
+  '/faq',
+  ...ARTISTS.map((artist) => artistPath(artist.slug)),
+];
 
 const OG_LOCALES: Record<Locale, string> = {
   en: 'en_US',

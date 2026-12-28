@@ -5,56 +5,16 @@ import { motion } from 'framer-motion';
 import { AnimatedSection } from '@/components/sections/animated-section';
 import { ArtistCard } from './artist-card';
 import { fadeInUp, staggerChild } from '@/lib/animations/variants';
-import { Artist } from '@/lib/types';
+import { resolveArtists } from '@/lib/artists';
 import { useTranslations } from 'next-intl';
 
 export function ArtistsSection() {
   const t = useTranslations("landing");
 
-  const specialties = (key: string, count: number) =>
-    Array.from({ length: count }, (_, i) => t(`artists.list.${key}.specialties.${i + 1}`));
-
-  const artists: Array<Artist> = [
-    {
-      name: t("artists.list.lana.name"),
-      alias: t("artists.list.lana.alias"),
-      since: 2019,
-      specialties: specialties('lana', 4),
-      instagram: 'taro_tattoo_',
-      picture: '/artists/lana.jpeg',
-      textSide: 'right'
-    },
-    {
-      name: t("artists.list.milan.name"),
-      alias: t("artists.list.milan.alias"),
-      since: 2013,
-      specialties: specialties('milan', 2),
-      instagram: 'milly_tattoos',
-      picture: '/artists/milan.jpeg',
-      textSide: 'left'
-    },
-    {
-      name: t("artists.list.mito.name"),
-      alias: t("artists.list.mito.alias"),
-      since: 2014,
-      specialties: specialties('mito', 2),
-      instagram: 'mitopir',
-      picture: '/artists/mito.jpeg',
-      textSide: 'left'
-    },
-    {
-      name: t("artists.list.nejc.name"),
-      alias: t("artists.list.nejc.alias"),
-      since: 2021,
-      specialties: specialties('nejc', 3),
-      instagram: 'brahma.tattoos',
-      picture: '/artists/nejc.jpeg',
-      textSide: 'right'
-    },
-  ];
+  const artists = resolveArtists(useTranslations('landing.artists'));
 
   return (
-    <section className="container mx-auto px-4 py-24 md:py-32">
+    <section id="artists" className="container mx-auto px-4 py-24 md:py-32">
       <AnimatedSection
         variants={fadeInUp}
         className="text-center mb-16"

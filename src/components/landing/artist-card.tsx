@@ -6,6 +6,8 @@ import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import { Artist } from '@/lib/types';
 import { STUDIO_INFO } from '@/lib/constants';
+import { artistPath, instagramUrl } from '@/lib/artists';
+import { Link } from '@/i18n/routing';
 
 type ArtistCardProps = {
   artist: Artist;
@@ -13,14 +15,11 @@ type ArtistCardProps = {
 
 export function ArtistCard({ artist }: ArtistCardProps) {
   const t = useTranslations('landing.artists');
-  const { name, alias, since, specialties, instagram, picture, textSide } = artist;
+  const { slug, name, alias, since, specialties, instagram, picture, textSide } =
+    artist;
 
   return (
-    <motion.a
-      href={`https://www.instagram.com/${instagram}/`}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${name} – @${instagram}`}
+    <motion.div
       initial="rest"
       whileHover="hover"
       variants={{
@@ -49,9 +48,16 @@ export function ArtistCard({ artist }: ArtistCardProps) {
 
       <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none" />
 
+      {/* The whole card opens the artist's profile; the Instagram link sits above it. */}
+      <Link
+        href={artistPath(slug)}
+        aria-label={`${name} – ${t('viewProfile')}`}
+        className="absolute inset-0 z-10 rounded-lg focus-visible:outline-2 focus-visible:outline-white"
+      />
+
       <div
         className={cn(
-          'absolute bottom-[7%]',
+          'pointer-events-none absolute bottom-[7%] z-20',
           textSide === 'right' ? 'left-[40%] right-[5%]' : 'left-[5%] right-[33%]',
         )}
       >
@@ -69,9 +75,17 @@ export function ArtistCard({ artist }: ArtistCardProps) {
           <span className="font-semibold">{specialties.join(' | ')}</span>
         </p>
         <p className="mt-[3cqw] text-[4cqw] font-semibold leading-snug">
-          {t('booking')} @{instagram}
+          {t('booking')}{' '}
+          <a
+            href={instagramUrl(instagram)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pointer-events-auto hover:underline"
+          >
+            @{instagram}
+          </a>
         </p>
       </div>
-    </motion.a>
+    </motion.div>
   );
 }

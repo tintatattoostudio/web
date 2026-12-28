@@ -6,11 +6,17 @@ import { MobileNav } from '@/components/layout/mobile-nav';
 import { Footer } from '@/components/layout/footer';
 import { LocaleSync } from '@/components/layout/locale-sync';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
-import { getMessages, setRequestLocale } from 'next-intl/server';
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { baseMetadata } from '@/lib/seo';
-import { generateStructuredData } from '@/lib/structured-data';
+import { buildSiteGraph } from '@/lib/structured-data';
+import { resolveArtists } from '@/lib/artists';
+import { JsonLd } from '@/components/seo/json-ld';
 
 import '../globals.css';
 
@@ -54,7 +60,11 @@ export default async function LocaleLayout({
 
   const messages = await getMessages();
 
-  const structuredData = generateStructuredData(locale);
+  const tArtists = await getTranslations({
+    locale,
+    namespace: 'landing.artists',
+  });
+  const siteGraph = buildSiteGraph(locale, resolveArtists(tArtists));
 
   return (
     <html
@@ -63,10 +73,7 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
+        <JsonLd data={siteGraph} />
         <script
           defer
           data-domain="tinta.tattoo"

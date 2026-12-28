@@ -8,6 +8,8 @@ import { ArtistsSection } from '@/components/landing/artists-section';
 import { PageLayout } from '@/components/layout/page-layout';
 import { routing } from '@/i18n/routing';
 import { buildMetadata } from '@/lib/seo';
+import { buildPageGraph } from '@/lib/structured-data';
+import { JsonLd } from '@/components/seo/json-ld';
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -33,9 +35,18 @@ export default async function Page({ params }: PageProps) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const tSeo = await getTranslations('seo.home');
 
   return (
     <PageLayout showLogo={true}>
+      <JsonLd
+        data={buildPageGraph({
+          locale,
+          path: '/',
+          title: tSeo('title'),
+          description: tSeo('description'),
+        })}
+      />
       <main className="relative min-h-screen text-foreground">
         <HeroSection />
         <AboutSection />
