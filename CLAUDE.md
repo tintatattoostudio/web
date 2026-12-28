@@ -32,8 +32,9 @@ pnpm lint
 The app uses `next-intl` for internationalization with locale-based routing:
 
 - **Supported locales**: English (`en`) and Slovenian (`sl`)
-- **Default locale**: English (`en`)
+- **Default locale**: Slovenian (`sl`), served without a prefix; English lives under `/en`
 - **Locale prefix strategy**: `as-needed` (default locale has no prefix)
+- **SEO**: page metadata (canonical, hreflang, Open Graph) comes from `buildMetadata` in `src/lib/seo.ts`; never hardcode which locale is unprefixed
 - **Configuration files**:
   - `src/i18n/routing.ts` - routing configuration and navigation helpers
   - `src/i18n/request.ts` - request configuration for locale detection

@@ -1,29 +1,38 @@
 import { ContentSegment } from '@/components/sections/content-segment';
 import { AnimatedSection } from '@/components/sections/animated-section';
 import { PageLayout } from '@/components/layout/page-layout';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { hasLocale } from 'next-intl';
+import { notFound } from 'next/navigation';
+import { routing } from '@/i18n/routing';
+import { buildMetadata } from '@/lib/seo';
 import { InstructionsSection } from '@/lib/types';
 import { Metadata } from 'next';
 
-export async function generateMetadata({
-  params
-}: {
+type PageProps = {
   params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'instructions' });
+};
 
-  return {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: 'seo.instructions' });
+
+  return buildMetadata({
+    locale,
+    path: '/instructions',
     title: t('title'),
     description: t('description'),
-    openGraph: {
-      title: t('title'),
-      description: t('description')
-    }
-  };
+  });
 }
 
-export default async function InstructionsPage() {
+export default async function InstructionsPage({ params }: PageProps) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+
   const t = await getTranslations("instructions");
 
   const sections: Array<InstructionsSection> = [

@@ -8,7 +8,7 @@
   "landing": {
     "hero": {
       "title": "Tinta Tattoo Studio",
-      "subtitle": "Ljubljana, Slovenija"
+      "subtitle": "Tattoo studio · Ljubljana"
     },
     "about": {
       "title": "O nas",
@@ -260,5 +260,23 @@
     "toggleTheme": "Preklopi temo",
     "switchLanguage": "Preklopi jezik"
   },
-  "artists": []
+  "artists": [],
+  "seo": {
+    "home": {
+      "title": "Tinta Tattoo Studio Ljubljana | Tetoviranje v centru mesta",
+      "description": "Tattoo studio na Trubarjevi cesti v centru Ljubljane. Štirje tetoverji: fineline, black & grey realizem, anime, traditional, japonski slog, ornamentika in tribal. Brezplačen posvet."
+    },
+    "instructions": {
+      "title": "Pred tetoviranjem: kako se pripraviti",
+      "description": "Kako se pripraviti na tetoviranje v Tinta Tattoo Studiu v Ljubljani: kaj storiti mesec, teden in dan pred terminom ter kaj pričakovati na dan tetoviranja."
+    },
+    "care": {
+      "title": "Nega tetovaže: kako skrbeti za svežo tetovažo",
+      "description": "Navodila za nego sveže tetovaže iz Tinta Tattoo Studia: odstranjevanje folije, umivanje in mazanje, sonce, šport in kopanje med celjenjem."
+    },
+    "faq": {
+      "title": "Pogosta vprašanja o tetoviranju: cene, naročanje, starost, tveganja",
+      "description": "Odgovori Tinta Tattoo Studia v Ljubljani: kako se določi cena tetovaže, kako se naročiti, posvet, starostna omejitev in soglasje staršev, bolečina, tveganja in popravki."
+    }
+  }
 }

@@ -5,14 +5,12 @@ import { FloatingNav } from '@/components/layout/floating-nav';
 import { MobileNav } from '@/components/layout/mobile-nav';
 import { Footer } from '@/components/layout/footer';
 import { LocaleSync } from '@/components/layout/locale-sync';
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
+import { NextIntlClientProvider, hasLocale } from 'next-intl';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
-import {
-  generateMetadata as generateSEOMetadata,
-  generateStructuredData,
-} from '@/lib/metadata';
+import { baseMetadata } from '@/lib/seo';
+import { generateStructuredData } from '@/lib/structured-data';
 
 import '../globals.css';
 
@@ -31,14 +29,7 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  return generateSEOMetadata(locale);
-}
+export const metadata: Metadata = baseMetadata;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -53,10 +44,13 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  if (!routing.locales.includes(locale as any)) {
+  if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
+
+  // Lets next-intl resolve the locale without reading request headers, so the
+  // pages can be prerendered instead of rendered on every request.
+  setRequestLocale(locale);
 
   const messages = await getMessages();
 

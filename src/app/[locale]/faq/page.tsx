@@ -3,33 +3,37 @@ import { Separator } from '@/components/ui/separator';
 import { AnimatedSection } from '@/components/sections/animated-section';
 import { PageLayout } from '@/components/layout/page-layout';
 import { FAQSection } from '@/lib/types';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { hasLocale } from 'next-intl';
+import { notFound } from 'next/navigation';
+import { routing } from '@/i18n/routing';
+import { buildMetadata } from '@/lib/seo';
 import { Metadata } from 'next';
 
-export async function generateMetadata({
-  params
-}: {
+type PageProps = {
   params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+};
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'faq' });
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: 'seo.faq' });
 
-  const description =
-    locale === 'en'
-      ? 'Frequently asked questions about tattoos at Tinta Tattoo Studio. Information about pricing, booking, age restrictions, care instructions, and more.'
-      : 'Pogosta vprašanja o tetovažah v Tinta Tattoo Studio. Informacije o cenah, naročanju, starostnih omejitvah, navodilih za nego in več.';
-
-  return {
+  return buildMetadata({
+    locale,
+    path: '/faq',
     title: t('title'),
-    description,
-    openGraph: {
-      title: t('title'),
-      description
-    }
-  };
+    description: t('description'),
+  });
 }
 
-export default async function FAQPage() {
+export default async function FAQPage({ params }: PageProps) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+
   const t = await getTranslations('faq');
 
   const sections: Array<FAQSection> = [

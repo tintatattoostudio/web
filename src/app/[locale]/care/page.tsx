@@ -3,28 +3,37 @@ import { Separator } from '@/components/ui/separator';
 import { AnimatedSection } from '@/components/sections/animated-section';
 import { PageLayout } from '@/components/layout/page-layout';
 import { CareSection } from '@/lib/types';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { hasLocale } from 'next-intl';
+import { notFound } from 'next/navigation';
+import { routing } from '@/i18n/routing';
+import { buildMetadata } from '@/lib/seo';
 import { Metadata } from 'next';
 
-export async function generateMetadata({
-  params
-}: {
+type PageProps = {
   params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'care' });
+};
 
-  return {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: 'seo.care' });
+
+  return buildMetadata({
+    locale,
+    path: '/care',
     title: t('title'),
-    description: t('sections.cleaning.list.description'),
-    openGraph: {
-      title: t('title'),
-      description: t('sections.cleaning.list.description')
-    }
-  };
+    description: t('description'),
+  });
 }
 
-export default async function CarePage() {
+export default async function CarePage({ params }: PageProps) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+
   const t = await getTranslations('care');
   const sections: Array<CareSection> = [
     {

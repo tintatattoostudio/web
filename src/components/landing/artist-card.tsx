@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import { Artist } from '@/lib/types';
+import { STUDIO_INFO } from '@/lib/constants';
 
 type ArtistCardProps = {
   artist: Artist;
@@ -39,7 +40,7 @@ export function ArtistCard({ artist }: ArtistCardProps) {
       >
         <Image
           src={picture}
-          alt={name}
+          alt={`${name} (${alias}) – ${STUDIO_INFO.name}, Ljubljana`}
           fill
           sizes="(min-width: 768px) 384px, 100vw"
           className="object-cover"

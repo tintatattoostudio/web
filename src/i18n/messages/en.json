@@ -250,7 +250,7 @@
       "booking": "Booking:"
     },
     "hero": {
-      "subtitle": "Ljubljana, Slovenia",
+      "subtitle": "Tattoo studio · Ljubljana, Slovenia",
       "title": "Tinta Tattoo Studio"
     }
   },
@@ -259,5 +259,23 @@
     "faq": "FAQ",
     "home": "Home",
     "instructions": "Instructions"
+  },
+  "seo": {
+    "home": {
+      "title": "Tinta Tattoo Studio | Tattoo Artists in Ljubljana, Slovenia",
+      "description": "Tattoo studio on Trubarjeva cesta in the centre of Ljubljana. Four artists covering fineline, black & grey realism, anime, traditional, Japanese, ornamental and tribal tattoos. Free consultation."
+    },
+    "instructions": {
+      "title": "Before your tattoo: how to prepare",
+      "description": "How to prepare for a tattoo appointment at Tinta Tattoo Studio in Ljubljana: what to do a month, a week and a day before, and what to expect on the day."
+    },
+    "care": {
+      "title": "Tattoo aftercare: how to care for a new tattoo",
+      "description": "Aftercare instructions from Tinta Tattoo Studio: removing the foil, washing and moisturising, sun, sport and swimming while your new tattoo heals."
+    },
+    "faq": {
+      "title": "Tattoo FAQ: prices, booking, age limits and risks",
+      "description": "Answers from Tinta Tattoo Studio in Ljubljana: how tattoo prices are set, how to book, consultations, minimum age and parental consent, pain, risks and touch-ups."
+    }
   }
 }

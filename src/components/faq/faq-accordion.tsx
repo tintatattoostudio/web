@@ -38,7 +38,10 @@ export function FAQAccordion({ items }: { items: FAQSectionQA[] }) {
               <AccordionTrigger className="text-left text-base py-4">
                 {item.question}
               </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground whitespace-pre-line text-base">
+              <AccordionContent
+                hiddenUntilFound
+                className="text-muted-foreground whitespace-pre-line text-base"
+              >
                 {getContent(item)}
               </AccordionContent>
             </AccordionItem>
