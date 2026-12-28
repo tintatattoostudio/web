@@ -5,9 +5,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { PortfolioGrid } from '@/components/artists/portfolio-grid';
 import { PageLayout } from '@/components/layout/page-layout';
-import { AnimatedSection } from '@/components/sections/animated-section';
+import { PageTitle } from '@/components/layout/page-title';
 import { JsonLd } from '@/components/seo/json-ld';
-import { Badge } from '@/components/ui/badge';
 import { Link, routing } from '@/i18n/routing';
 import {
   ARTISTS,
@@ -94,126 +93,125 @@ export default async function ArtistPage({ params }: PageProps) {
           extra: artistMainEntity(artist.slug),
         })}
       />
-      <main className="container mx-auto px-4 py-24 md:py-32 min-h-screen">
-        <div className="max-w-5xl mx-auto space-y-20">
-          <AnimatedSection>
-            <div className="grid items-start gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-14">
-              <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-lg bg-black shadow-lg">
-                <Image
-                  src={artist.picture}
-                  alt={`${artist.name} (${artist.alias}) – ${STUDIO_INFO.name}, Ljubljana`}
-                  fill
-                  priority
-                  sizes="(min-width: 768px) 384px, 100vw"
-                  className="object-cover"
-                />
-              </div>
+      <main className="wrap min-h-screen pt-[clamp(6rem,14vw,9rem)] pb-[clamp(3.5rem,9vw,6rem)]">
+        <div className="grid items-start gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-14">
+          <div
+            className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden bg-black md:sticky md:top-24"
+            data-reveal="image"
+          >
+            <Image
+              src={artist.picture}
+              alt={`${artist.name} (${artist.alias}) – ${STUDIO_INFO.name}, Ljubljana`}
+              fill
+              priority
+              sizes="(min-width: 768px) 448px, 100vw"
+              className="object-cover"
+            />
+          </div>
 
-              <div>
-                <p className="text-sm uppercase tracking-widest text-muted-foreground">
-                  {t('role')} · {STUDIO_INFO.name}
-                </p>
-                <h1 className="mt-3 text-5xl md:text-7xl font-semibold uppercase tracking-tight">
-                  {artist.name}
-                </h1>
-                <p className="mt-2 text-xl md:text-2xl font-light text-muted-foreground">
-                  [{artist.alias}]
-                </p>
-                <p className="mt-8 text-lg md:text-xl text-muted-foreground leading-relaxed">
-                  {t('intro', values)}
-                </p>
+          <div>
+            <p className="page-in text-[0.95rem] text-muted-foreground">
+              {t('role')} · {STUDIO_INFO.name}
+            </p>
+            <PageTitle className="mt-3 text-[clamp(3rem,11vw,6.5rem)]">
+              {artist.name}
+            </PageTitle>
+            <p className="font-display mt-2 text-xl text-stencil md:text-2xl">
+              [{artist.alias}]
+            </p>
+            <p className="prose-ink mt-8 text-[1.1rem]">{t('intro', values)}</p>
 
-                <h2 className="mt-10 text-2xl md:text-3xl font-semibold">
-                  {t('stylesTitle')}
-                </h2>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {artist.specialties.map((style) => (
-                    <li key={style}>
-                      <Badge variant="outline" className="h-auto px-3 py-1 text-sm">
-                        {style}
-                      </Badge>
-                    </li>
-                  ))}
-                </ul>
-
-                <h2 className="mt-10 text-2xl md:text-3xl font-semibold">
-                  {t('bookingTitle')}
-                </h2>
-                <p className="mt-4 text-base md:text-lg text-muted-foreground leading-relaxed">
-                  {t('bookingText', values)}
-                </p>
-                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-                  <a
-                    href={instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-10 items-center bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80"
-                  >
-                    {t('bookingCta')} · @{artist.instagram}
-                  </a>
-                  <Link
-                    href="/pricing"
-                    className="text-sm underline underline-offset-4 hover:text-muted-foreground"
-                  >
-                    {t('pricingLink')}
-                  </Link>
-                  <Link
-                    href="/faq"
-                    className="text-sm underline underline-offset-4 hover:text-muted-foreground"
-                  >
-                    {t('faqLink')}
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </AnimatedSection>
-
-          <section aria-labelledby="portfolio-title">
-            <h2
-              id="portfolio-title"
-              className="mb-8 text-3xl md:text-5xl font-semibold"
-            >
-              {t('portfolioTitle')}
-            </h2>
-            {portfolio.posts.length > 0 ? (
-              <PortfolioGrid
-                slug={artist.slug}
-                posts={portfolio.posts}
-                labels={{
-                  fromInstagram: t('fromInstagram'),
-                  openInInstagram: t('openInInstagram'),
-                  alt: t('portfolioAlt', values),
-                }}
-              />
-            ) : (
-              <div className="rounded-lg border border-dashed border-border px-6 py-14 text-center">
-                <p className="text-xl font-semibold">
-                  {t('portfolioEmptyTitle')}
-                </p>
-                <p className="mt-3 text-muted-foreground">
-                  {t('portfolioEmptyText', values)}
-                </p>
-                <a
-                  href={instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-block text-sm font-medium underline underline-offset-4 hover:text-muted-foreground"
+            <div className="ink-rule mt-10" data-reveal="rule" />
+            <h2 className="split-title mt-6">{t('stylesTitle')}</h2>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {artist.specialties.map((style) => (
+                <li
+                  key={style}
+                  className="border border-stencil/60 px-3 py-1.5 text-[0.9rem] text-stencil"
                 >
-                  @{artist.instagram}
-                </a>
-              </div>
-            )}
-          </section>
+                  {style}
+                </li>
+              ))}
+            </ul>
 
-          <p>
-            <Link
-              href="/#artists"
-              className="text-sm underline underline-offset-4 hover:text-muted-foreground"
-            >
-              ← {t('allArtists')}
-            </Link>
-          </p>
+            <div className="ink-rule mt-10" data-reveal="rule" />
+            <h2 className="split-title mt-6">{t('bookingTitle')}</h2>
+            <p className="prose-ink mt-4">{t('bookingText', values)}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <a
+                href={instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center bg-primary px-5 text-[0.95rem] font-medium text-primary-foreground transition-colors hover:bg-stencil"
+              >
+                {t('bookingCta')} · @{artist.instagram}
+              </a>
+              <Link
+                href="/pricing"
+                className="ink-link inline-flex min-h-11 items-center text-[0.95rem]"
+              >
+                {t('pricingLink')}
+              </Link>
+              <Link
+                href="/faq"
+                className="ink-link inline-flex min-h-11 items-center text-[0.95rem]"
+              >
+                {t('faqLink')}
+              </Link>
+            </div>
+          </div>
         </div>
+
+        <section
+          aria-labelledby="portfolio-title"
+          className="mt-[clamp(4rem,10vw,7rem)]"
+        >
+          <div className="ink-rule" data-reveal="rule" />
+          <h2
+            id="portfolio-title"
+            className="split-title is-large mt-6 mb-8"
+            data-reveal
+          >
+            {t('portfolioTitle')}
+          </h2>
+          {portfolio.posts.length > 0 ? (
+            <PortfolioGrid
+              slug={artist.slug}
+              posts={portfolio.posts}
+              labels={{
+                fromInstagram: t('fromInstagram'),
+                openInInstagram: t('openInInstagram'),
+                alt: t('portfolioAlt', values),
+              }}
+            />
+          ) : (
+            <div className="border border-dashed border-border px-6 py-14 text-center">
+              <p className="font-display text-2xl">
+                {t('portfolioEmptyTitle')}
+              </p>
+              <p className="mt-3 text-muted-foreground">
+                {t('portfolioEmptyText', values)}
+              </p>
+              <a
+                href={instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ink-link mt-4 inline-flex min-h-11 items-center text-[0.95rem] font-medium"
+              >
+                @{artist.instagram}
+              </a>
+            </div>
+          )}
+        </section>
+
+        <p className="mt-12">
+          <Link
+            href="/#artists"
+            className="ink-link inline-flex min-h-11 items-center text-[0.95rem]"
+          >
+            ← {t('allArtists')}
+          </Link>
+        </p>
       </main>
     </PageLayout>
   );

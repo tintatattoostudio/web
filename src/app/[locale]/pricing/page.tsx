@@ -3,7 +3,7 @@ import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { PageLayout } from '@/components/layout/page-layout';
-import { AnimatedSection } from '@/components/sections/animated-section';
+import { PageTitle } from '@/components/layout/page-title';
 import { CareContentSegment } from '@/components/sections/content-segment';
 import { JsonLd } from '@/components/seo/json-ld';
 import { Link, routing } from '@/i18n/routing';
@@ -92,59 +92,54 @@ export default async function PricingPage({ params }: PageProps) {
           description: tSeo('description'),
         })}
       />
-      <main className="container mx-auto px-4 py-24 md:py-32 min-h-screen">
-        <AnimatedSection>
-          <div className="max-w-4xl mx-auto">
-            <h1 className="text-4xl md:text-6xl font-semibold mb-6">
-              {t('title')}
-            </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-16 whitespace-pre-line leading-relaxed">
-              {t('intro')}
-            </p>
-          </div>
-        </AnimatedSection>
+      <main className="wrap min-h-screen pt-[clamp(7rem,16vw,10rem)]">
+        <header className="mb-[clamp(3rem,8vw,5rem)] max-w-4xl">
+          <PageTitle>{t('title')}</PageTitle>
+          <p className="page-in prose-ink mt-6 text-[1.1rem]" style={{ animationDelay: '0.3s' }}>
+            {t('intro')}
+          </p>
+        </header>
 
-        <div className="max-w-4xl mx-auto space-y-6">
+        <div>
           {beforeArtists.map((section) => (
             <CareContentSegment key={section.title} section={section} />
           ))}
 
-          <AnimatedSection>
-            <section className="px-4 py-4">
-              <h2 className="text-2xl md:text-3xl font-semibold mb-6">
-                {t('sections.booking.artistsTitle')}
-              </h2>
-              <ul className="grid gap-4 sm:grid-cols-2">
-                {artists.map((artist) => (
-                  <li
-                    key={artist.slug}
-                    className="rounded-lg border border-border/60 p-4"
+          <section className="split">
+            <div className="ink-rule" data-reveal="rule" />
+            <h2 className="split-title" data-reveal>
+              {t('sections.booking.artistsTitle')}
+            </h2>
+            <ul className="border-t border-border" data-reveal>
+              {artists.map((artist) => (
+                <li
+                  key={artist.slug}
+                  className="grid gap-x-6 gap-y-1 border-b border-border py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline"
+                >
+                  <Link
+                    href={artistPath(artist.slug)}
+                    className="font-display inline-flex min-h-11 items-center text-[1.35rem] transition-colors hover:text-stencil"
                   >
-                    <Link
-                      href={artistPath(artist.slug)}
-                      className="text-lg font-semibold underline-offset-4 hover:underline"
-                    >
-                      {artist.name}{' '}
-                      <span className="font-light text-muted-foreground">
-                        [{artist.alias}]
-                      </span>
-                    </Link>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      {artist.specialties.join(' | ')}
-                    </p>
-                    <a
-                      href={instagramUrl(artist.instagram)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 inline-block text-sm underline underline-offset-4 hover:text-muted-foreground"
-                    >
-                      @{artist.instagram}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </AnimatedSection>
+                    {artist.name}{' '}
+                    <span className="ml-2 font-sans text-base text-muted-foreground">
+                      [{artist.alias}]
+                    </span>
+                  </Link>
+                  <a
+                    href={instagramUrl(artist.instagram)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ink-link inline-flex min-h-11 items-center text-[0.95rem] sm:row-span-2 sm:self-center"
+                  >
+                    @{artist.instagram}
+                  </a>
+                  <p className="text-[0.95rem] text-muted-foreground">
+                    {artist.specialties.join(' | ')}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
 
           {afterArtists.map((section) => (
             <CareContentSegment key={section.title} section={section} />

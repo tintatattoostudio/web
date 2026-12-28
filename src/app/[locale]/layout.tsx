@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono, JetBrains_Mono } from 'next/font/google';
-import { ThemeProvider } from '@/components/theme-provider';
-import { FloatingNav } from '@/components/layout/floating-nav';
-import { MobileNav } from '@/components/layout/mobile-nav';
+import { Cutive, Hanken_Grotesk } from 'next/font/google';
+import { SiteNav } from '@/components/layout/site-nav';
+import { ScrollEffects } from '@/components/layout/scroll-effects';
 import { Footer } from '@/components/layout/footer';
 import { LocaleSync } from '@/components/layout/locale-sync';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
@@ -20,19 +19,16 @@ import { JsonLd } from '@/components/seo/json-ld';
 
 import '../globals.css';
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-sans',
+// Typewriter slab for headings (echoes the studio logo), grotesk for reading.
+const display = Cutive({
+  weight: '400',
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-display',
 });
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
+const body = Hanken_Grotesk({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-body',
 });
 
 export const metadata: Metadata = baseMetadata;
@@ -69,8 +65,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={jetbrainsMono.variable}
-      suppressHydrationWarning
+      className={`dark ${display.variable} ${body.variable}`}
     >
       <head>
         <JsonLd data={siteGraph} />
@@ -80,27 +75,14 @@ export default async function LocaleLayout({
           src="https://plausible.aerio.cloud/js/script.outbound-links.js"
         ></script>
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <NextIntlClientProvider messages={messages}>
-            <LocaleSync />
-            {children}
-            <Footer />
-            <div className="hidden md:block">
-              <FloatingNav />
-            </div>
-            <div className="block md:hidden">
-              <MobileNav />
-            </div>
-          </NextIntlClientProvider>
-        </ThemeProvider>
+      <body className="antialiased">
+        <NextIntlClientProvider messages={messages}>
+          <LocaleSync />
+          <ScrollEffects />
+          <SiteNav />
+          {children}
+          <Footer />
+        </NextIntlClientProvider>
       </body>
     </html>
   );

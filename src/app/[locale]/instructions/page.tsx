@@ -1,5 +1,5 @@
 import { ContentSegment } from '@/components/sections/content-segment';
-import { AnimatedSection } from '@/components/sections/animated-section';
+import { PageTitle } from '@/components/layout/page-title';
 import { PageLayout } from '@/components/layout/page-layout';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { hasLocale } from 'next-intl';
@@ -68,17 +68,15 @@ export default async function InstructionsPage({ params }: PageProps) {
           description: tSeo('description'),
         })}
       />
-      <main className="container mx-auto px-4 py-24 md:py-32 min-h-screen">
-        <AnimatedSection>
-          <div className="max-w-4xl mx-auto">
-            <h1 className="text-4xl md:text-6xl font-semibold mb-6">{t("title")}</h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-16 whitespace-pre-line leading-relaxed">
-              {t("description")}
-            </p>
-          </div>
-        </AnimatedSection>
+      <main className="wrap min-h-screen pt-[clamp(7rem,16vw,10rem)]">
+        <header className="mb-[clamp(3rem,8vw,5rem)] max-w-4xl">
+          <PageTitle>{t("title")}</PageTitle>
+          <p className="page-in prose-ink mt-6 text-[1.1rem]" style={{ animationDelay: '0.3s' }}>
+            {t("description")}
+          </p>
+        </header>
 
-        <div className="max-w-4xl mx-auto space-y-6">
+        <div>
           {sections.map((section, index) => (
             <ContentSegment key={index} section={section} />
           ))}

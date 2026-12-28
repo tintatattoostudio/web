@@ -34,4 +34,6 @@ export type Artist = {
   instagram: string;
   picture: string;
   textSide: 'left' | 'right';
+  /** CSS `object-position` that keeps the artist's face in frame when the photo is cropped. */
+  focus: string;
 }

@@ -3,6 +3,7 @@ import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { HeroSection } from '@/components/landing/hero-section';
+import { StylesTicker } from '@/components/landing/styles-ticker';
 import { AboutSection } from '@/components/landing/about-section';
 import { ArtistsSection } from '@/components/landing/artists-section';
 import { PageLayout } from '@/components/layout/page-layout';
@@ -38,7 +39,7 @@ export default async function Page({ params }: PageProps) {
   const tSeo = await getTranslations('seo.home');
 
   return (
-    <PageLayout showLogo={true}>
+    <PageLayout>
       <JsonLd
         data={buildPageGraph({
           locale,
@@ -47,8 +48,9 @@ export default async function Page({ params }: PageProps) {
           description: tSeo('description'),
         })}
       />
-      <main className="relative min-h-screen text-foreground">
+      <main>
         <HeroSection />
+        <StylesTicker />
         <AboutSection />
         <ArtistsSection />
       </main>

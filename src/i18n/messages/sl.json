@@ -4,7 +4,9 @@
     "instructions": "Navodila",
     "care": "Nega",
     "faq": "FAQ",
-    "pricing": "Cenik"
+    "pricing": "Cenik",
+    "menu": "Meni",
+    "close": "Zapri"
   },
   "landing": {
     "hero": {

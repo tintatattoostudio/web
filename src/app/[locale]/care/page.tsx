@@ -1,6 +1,5 @@
 import { CareContentSegment } from '@/components/sections/content-segment';
-import { Separator } from '@/components/ui/separator';
-import { AnimatedSection } from '@/components/sections/animated-section';
+import { PageTitle } from '@/components/layout/page-title';
 import { PageLayout } from '@/components/layout/page-layout';
 import { CareSection } from '@/lib/types';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -73,21 +72,14 @@ export default async function CarePage({ params }: PageProps) {
           description: tSeo('description'),
         })}
       />
-      <main className="container mx-auto px-4 py-24 md:py-32 min-h-screen">
-        <AnimatedSection>
-          <div className="max-w-4xl mx-auto">
-            <h1 className="text-4xl md:text-6xl font-semibold mb-16">{t("title")}</h1>
-          </div>
-        </AnimatedSection>
+      <main className="wrap min-h-screen pt-[clamp(7rem,16vw,10rem)]">
+        <header className="mb-[clamp(3rem,8vw,5rem)] max-w-4xl">
+          <PageTitle>{t("title")}</PageTitle>
+        </header>
 
-        <div className="max-w-4xl mx-auto space-y-6">
+        <div>
           {sections.map((section, index) => (
-            <div key={index}>
-              <CareContentSegment section={section} />
-              {index < sections.length - 1 && (
-                <Separator className="my-10" />
-              )}
-            </div>
+            <CareContentSegment key={index} section={section} />
           ))}
         </div>
       </main>

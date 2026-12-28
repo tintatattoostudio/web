@@ -2,7 +2,6 @@
 
 import { STUDIO_INFO } from '@/lib/constants';
 import { Map, MapMarker, MarkerContent } from '@/components/ui/map';
-import { MapPin } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
@@ -11,13 +10,15 @@ export function Footer() {
   const { lat, lng } = STUDIO_INFO.coordinates;
 
   return (
-    <footer className="border-t border-border/40 bg-muted/30 w-full">
-      <div className="container mx-auto px-4 py-12 w-full">
-        <div className="flex flex-col md:flex-row gap-8 w-full flex-1">
+    <footer className="relative z-10 w-full border-t border-border bg-black/75 backdrop-blur-sm">
+      <div className="wrap py-14 md:py-20">
+        <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] md:gap-16">
           {/* Studio Info */}
-          <div className="space-y-2 flex-1">
-            <h3 className="font-bold text-lg mb-4">{STUDIO_INFO.name}</h3>
-            <p className="text-sm text-muted-foreground whitespace-pre-line">
+          <div>
+            <h3 className="font-display mb-5 text-[1.6rem] leading-tight">
+              {STUDIO_INFO.name}
+            </h3>
+            <p className="text-[0.95rem] text-muted-foreground whitespace-pre-line">
               {STUDIO_INFO.street}
               <br />
               {STUDIO_INFO.city}
@@ -25,24 +26,29 @@ export function Footer() {
               {STUDIO_INFO.country}
             </p>
 
-            <p className="text-sm text-muted-foreground pt-4">
+            <p className="pt-5 text-[0.95rem] text-muted-foreground">
               <span className="font-medium text-foreground">{t('hours')}</span>
               <br />
               {t('hoursValue')}
               <br />
               {t('hoursNote')}
             </p>
-            <br />
-            <a className="text-sm hover:underline transition-all" href={`mailto:${STUDIO_INFO.email}`}>{STUDIO_INFO.email}</a>
-            <br />
-            <br />
 
-            <div className="flex flex-row gap-2">
+            <p className="pt-5 text-[0.95rem]">
+              <a
+                className="ink-link inline-flex min-h-11 items-center break-all"
+                href={`mailto:${STUDIO_INFO.email}`}
+              >
+                {STUDIO_INFO.email}
+              </a>
+            </p>
+
+            <div className="flex flex-row gap-5 text-[0.95rem]">
               <a
                 href={STUDIO_INFO.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm hover:underline transition-all"
+                className="ink-link inline-flex min-h-11 min-w-8 items-center"
               >
                 fb
               </a>
@@ -50,7 +56,7 @@ export function Footer() {
                 href={STUDIO_INFO.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm hover:underline transition-all"
+                className="ink-link inline-flex min-h-11 min-w-8 items-center"
               >
                 ig
               </a>
@@ -58,9 +64,11 @@ export function Footer() {
           </div>
 
           {/* Map */}
-          <div className="flex-1">
-            <h3 className="font-bold text-lg mb-4">{t('location')}</h3>
-            <div className="relative w-full h-[400px] rounded-md overflow-hidden border border-border">
+          <div>
+            <h3 className="font-display mb-5 text-[1.6rem] leading-tight">
+              {t('location')}
+            </h3>
+            <div className="relative h-[340px] w-full overflow-hidden border border-border md:h-[400px]">
               <Map
                 center={[lng, lat]}
                 zoom={15}
@@ -68,17 +76,21 @@ export function Footer() {
               >
                 <MapMarker longitude={lng} latitude={lat}>
                   <MarkerContent>
-                    <div className="relative">
-                      <MapPin className="h-8 w-8 text-red-500 fill-red-500" />
-                    </div>
+                    <div
+                      className="size-4 rounded-full bg-stencil"
+                      style={{
+                        boxShadow: '0 0 0 0 var(--stencil)',
+                        animation: 'pin-pulse 2.2s infinite',
+                      }}
+                    />
                   </MarkerContent>
                 </MapMarker>
               </Map>
 
               {/* Custom Overlay with Address */}
-              <div className="absolute top-2 right-2 bg-background/90 backdrop-blur-sm border border-border rounded-md p-3 shadow-lg text-xs max-w-[200px]">
-                <p className="font-medium mb-1">{STUDIO_INFO.name}</p>
-                <p className="text-muted-foreground mb-2 text-[10px]">
+              <div className="absolute top-2 right-2 max-w-[210px] border border-border bg-black/85 p-3 text-xs backdrop-blur-sm">
+                <p className="mb-1 font-medium">{STUDIO_INFO.name}</p>
+                <p className="mb-2 text-[11px] text-muted-foreground">
                   {STUDIO_INFO.street}
                   <br />
                   {STUDIO_INFO.city}
@@ -86,12 +98,12 @@ export function Footer() {
                   {STUDIO_INFO.country}
                 </p>
 
-                <div className="flex gap-2">
+                <div className="flex items-center gap-2">
                   <a
                     href={STUDIO_INFO.mapsLinks.google}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:underline text-blue-600 dark:text-blue-400"
+                    className="ink-link inline-flex min-h-8 items-center"
                   >
                     {t('google')}
                   </a>
@@ -100,7 +112,7 @@ export function Footer() {
                     href={STUDIO_INFO.mapsLinks.apple}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:underline text-blue-600 dark:text-blue-400"
+                    className="ink-link inline-flex min-h-8 items-center"
                   >
                     {t('apple')}
                   </a>
@@ -111,9 +123,9 @@ export function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="mt-12 pt-8 border-t border-border/40 text-center text-sm text-muted-foreground">
+        <div className="mt-14 border-t border-border pt-8 text-center text-sm text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} {STUDIO_INFO.name}. {t('allRightsReserved')}.</p>
-          <p className='text-[10px]'>Made with {"<3"} by <Link className='underline' href='https://aiken.si' target='_blank'>Aiken</Link></p>
+          <p className="text-[11px]">Made with {"<3"} by <Link className="underline" href="https://aiken.si" target="_blank">Aiken</Link></p>
         </div>
       </div>
     </footer>

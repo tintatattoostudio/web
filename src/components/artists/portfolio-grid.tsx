@@ -22,13 +22,10 @@ function altText(post: PortfolioPost, fallback: string): string {
 
 export function PortfolioGrid({ slug, posts, labels }: PortfolioGridProps) {
   return (
-    <ul className="grid grid-cols-2 gap-4 md:grid-cols-3">
+    <ul className="-mx-5 grid grid-cols-2 gap-1 sm:mx-0 md:grid-cols-3 md:gap-2">
       {posts.map((post) => (
-        <li
-          key={post.id}
-          className="overflow-hidden rounded-lg border border-border/40 bg-muted/30"
-        >
-          <div className="relative aspect-square">
+        <li key={post.id} className="group bg-black">
+          <div className="relative aspect-square overflow-hidden" data-reveal="image">
             <Image
               src={`/media/instagram/${slug}/${post.file}`}
               alt={altText(post, labels.alt)}
@@ -37,13 +34,13 @@ export function PortfolioGrid({ slug, posts, labels }: PortfolioGridProps) {
               className="object-cover"
             />
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 p-3 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 px-2 text-xs sm:px-0">
             <span className="text-muted-foreground">{labels.fromInstagram}</span>
             <a
               href={post.permalink}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium underline underline-offset-4 hover:text-muted-foreground"
+              className="ink-link inline-flex min-h-10 items-center font-medium"
             >
               {labels.openInInstagram}
             </a>

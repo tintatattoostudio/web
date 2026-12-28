@@ -263,7 +263,9 @@
     "faq": "FAQ",
     "home": "Home",
     "instructions": "Instructions",
-    "pricing": "Pricing"
+    "pricing": "Pricing",
+    "menu": "Menu",
+    "close": "Close"
   },
   "seo": {
     "home": {

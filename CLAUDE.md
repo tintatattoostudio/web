@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a Next.js 16 website for Tinta Tattoo Studio built with TypeScript, React 19, and Tailwind CSS 4. The site features internationalization (i18n) support for English and Slovenian, dark/light theme switching, and uses the shadcn/ui component library.
+This is a Next.js 16 website for Tinta Tattoo Studio built with TypeScript, React 19, and Tailwind CSS 4. The site features internationalization (i18n) support for English and Slovenian, a dark-only "ink & stencil" design built around the studio's calligraphy artwork, and uses the shadcn/ui component library.
 
 ## Development Commands
 
@@ -50,8 +50,8 @@ When working with translations:
 
 The app uses Next.js App Router with locale-based dynamic routing:
 - `src/app/[locale]/` - All pages are under locale-based routes
-- `src/app/[locale]/layout.tsx` - Root layout with theme provider, i18n, navigation, and footer
-- `src/app/[locale]/page.tsx` - Landing page with hero, about, and artists sections
+- `src/app/[locale]/layout.tsx` - Root layout with fonts, i18n, artwork backdrop, navigation, and footer
+- `src/app/[locale]/page.tsx` - Landing page with hero, styles ticker, about, and artists sections
 - `src/app/[locale]/instructions/page.tsx` - Tattoo instructions page
 - `src/app/[locale]/care/page.tsx` - Tattoo care information page
 - `src/app/[locale]/faq/page.tsx` - FAQ page
@@ -64,9 +64,9 @@ The app uses Next.js App Router with locale-based dynamic routing:
 ```
 src/components/
 ├── ui/              # shadcn/ui components (Base UI React + custom styling)
-├── landing/         # Landing page sections (hero, about, artists)
-├── sections/        # Reusable animated sections and content segments
-├── layout/          # Layout components (navigation, footer, switchers)
+├── landing/         # Landing page sections (hero, ticker, about, artist panels)
+├── sections/        # Content segments shared by the text pages
+├── layout/          # Site nav, footer, page title, scroll effects, locale switcher
 └── faq/             # FAQ-specific components
 ```
 
@@ -74,7 +74,9 @@ src/components/
 
 - **Framework**: Tailwind CSS 4
 - **Component Library**: shadcn/ui with `base-lyra` style variant
-- **Theme**: Supports light/dark mode via `next-themes`
+- **Theme**: Dark only (`dark` class is fixed on `<html>`). Tokens in `globals.css`: black, bone, ash and one accent, stencil violet (`text-stencil`, `--stencil`)
+- **Type**: `font-display` (Cutive) for headings, Hanken Grotesk for body
+- **Layout primitives**: `.wrap`, `.split` (ink rule + title + text), `.split-title`, `.prose-ink`, `.ink-link` in `globals.css`
 - **Utility**: Uses `clsx` and `tailwind-merge` via the `cn()` helper in `src/lib/utils.ts`
 - **Configuration**: `components.json` defines shadcn/ui setup with path aliases
 - **Global styles**: `src/app/globals.css`
@@ -87,22 +89,20 @@ src/components/
 
 ### Key Libraries
 
-- **Animation**: `framer-motion` for page transitions and animations
 - **Map**: `maplibre-gl` for maps (requires `NEXT_PUBLIC_MAPTILER_KEY` env var)
 - **HTTP Client**: `axios` for API requests
 - **Form Validation**: `zod` for schema validation
 - **Icons**: `lucide-react`
 - **UI Primitives**: `@base-ui/react` (Base UI)
 
-### Animations
+### Motion
 
-Animation utilities are located in `src/lib/animations/`:
-- `variants.ts` - Framer Motion animation variants
-- `transitions.ts` - Transition configuration
-
-Page transitions are handled by:
-- `src/components/layout/page-transition.tsx` - Framer Motion wrapper
-- `src/components/sections/animated-section.tsx` - Section-level animations
+Motion is CSS-driven so server-rendered text never depends on JavaScript:
+- `src/components/layout/scroll-effects.tsx` - one scroll listener: sets `--scroll`/`--progress` and `data-scrolled` on `<html>` (artwork drift and dimming, nav backing, progress bar) and reveals `[data-reveal]` elements
+- `data-reveal` (text), `data-reveal="rule"`, `data-reveal="image"` - add to an element to reveal it on scroll; elements already on screen are left visible
+- `PageTitle` (`src/components/layout/page-title.tsx`) - page `h1` with the line-mask entrance
+- Keyframes and reveal states live in `src/app/globals.css`; all respect `prefers-reduced-motion`
+- The artwork is at full strength only behind an element with `data-hero` (the landing hero) and dims once the page scrolls, to keep text readable
 
 ### Shared Types
 
@@ -126,12 +126,13 @@ Required environment variables (see `.env.example`):
 
 - **Prettier**: Enforces semicolons, trailing commas, and single quotes (`.prettierrc`)
 - **ESLint**: Uses Next.js core-web-vitals and TypeScript configs (`eslint.config.mjs`)
-- **Fonts**: Uses Geist Sans, Geist Mono, and JetBrains Mono from `next/font/google`
+- **Fonts**: Cutive (display) and Hanken Grotesk (body) from `next/font/google`, both with `latin-ext`
 
 ## Working with This Codebase
 
 - Always use the `@/` path alias for imports (e.g., `@/components/ui/button`)
 - When adding new shadcn/ui components, use `pnpm dlx shadcn@latest add [component]`
 - Keep translations in sync between `en.json` and `sl.json`
-- Follow existing patterns for page structure: wrap pages in `PageLayout`, use animated sections
+- Follow existing patterns for page structure: wrap pages in `PageLayout`, use `PageTitle` and `.split` sections
+- Artist photos: set `focus` in `src/lib/artists.ts` so the face stays in frame when a panel crops the photo
 - Maintain type safety: define types in `src/lib/types.ts` for shared data structures

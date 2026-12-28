@@ -11,6 +11,7 @@ type ArtistRecord = {
   instagram: string;
   picture: string;
   textSide: Artist['textSide'];
+  focus: Artist['focus'];
 };
 
 export const ARTISTS = [
@@ -21,6 +22,7 @@ export const ARTISTS = [
     instagram: 'taro_tattoo_',
     picture: '/artists/lana.jpeg',
     textSide: 'right',
+    focus: '78% 30%',
   },
   {
     slug: 'milan',
@@ -29,6 +31,7 @@ export const ARTISTS = [
     instagram: 'milly_tattoos',
     picture: '/artists/milan.jpeg',
     textSide: 'left',
+    focus: '22% 20%',
   },
   {
     slug: 'mito',
@@ -37,6 +40,7 @@ export const ARTISTS = [
     instagram: 'mitopir',
     picture: '/artists/mito.jpeg',
     textSide: 'left',
+    focus: '18% 20%',
   },
   {
     slug: 'nejc',
@@ -45,6 +49,7 @@ export const ARTISTS = [
     instagram: 'brahma.tattoos',
     picture: '/artists/nejc.jpeg',
     textSide: 'right',
+    focus: '80% 25%',
   },
 ] as const satisfies ReadonlyArray<ArtistRecord>;
 
@@ -80,6 +85,7 @@ export function resolveArtist(
     instagram: record.instagram,
     picture: record.picture,
     textSide: record.textSide,
+    focus: record.focus,
   };
 }
 
